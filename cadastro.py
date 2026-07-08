@@ -13,8 +13,11 @@ def cadastrar():
     print(f'PESSOA CADASTRADA COM SUCESSO! ID: {id}')
 
 def listar():
-     for item in cadastrados:
-        print(f'Nome: {item.nome} - Email: {item.email} - Id: {item.id}')
+    if not cadastrados:
+         print('NÃO HÁ NENHUM CADASTRO')
+    else:
+        for item in cadastrados:
+            print(f'Nome: {item.nome} - Email: {item.email} - Id: {item.id}')
 
 def pesquisar():
     id_pesquisado = int(input('DIGITE O ID QUE VOCÊ DESEJA PESQUISAR:\n'))
@@ -33,6 +36,7 @@ def remover():
     for item in cadastrados:
         if item.id == id_pesquisado:    
             print(f"CADASTRO {item.id} REMOVIDO !")
+            cadastro_encontrado = True
             cadastrados.pop(item.id)
             break
     if not cadastro_encontrado:
